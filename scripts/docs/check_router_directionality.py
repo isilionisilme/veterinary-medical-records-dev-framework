@@ -152,7 +152,11 @@ def _load_exempt_protected_files(config_path: Path) -> set[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base-ref", required=True, help="Base commit/ref for PR diff.")
+    parser.add_argument(
+        "--base-ref",
+        default="main",
+        help="Base commit/ref for PR diff. Defaults to main.",
+    )
     args = parser.parse_args()
 
     changed_files = _run_changed_files(args.base_ref)

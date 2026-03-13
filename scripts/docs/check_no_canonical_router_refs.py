@@ -11,8 +11,6 @@ from typing import Literal
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CANONICAL_TARGETS = [
     REPO_ROOT / "docs" / "README.md",
-    REPO_ROOT / "docs" / "projects",
-    REPO_ROOT / "docs" / "shared",
 ]
 # Plans are operational artifacts and may legitimately reference router paths.
 EXCLUDED_CANONICAL_SUBPATHS = ("/04-delivery/plans/",)
@@ -137,10 +135,7 @@ def main() -> int:
             "Canonical docs guard failed: found forbidden operational references to "
             "docs/agent_router in canonical docs."
         )
-        print(
-            "Fix: remove agent_router mentions from docs/README.md, "
-            "docs/projects/veterinary-medical-records/**, docs/shared/**."
-        )
+        print("Fix: remove agent_router mentions from docs/README.md.")
         for file_path, line_number, line in operational:
             print(f"- operational | {_relative_posix(file_path)}:{line_number}: {line}")
 

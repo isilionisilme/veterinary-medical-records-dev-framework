@@ -23,7 +23,7 @@ try:
 except ImportError:
     sys.exit(
         "PyYAML is required. Install with: pip install pyyaml>=6.0\n"
-        "Or: pip install -r requirements-dev.txt"
+        "Or: pip install pytest pyyaml"
     )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]

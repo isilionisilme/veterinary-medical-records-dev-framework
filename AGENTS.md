@@ -18,5 +18,5 @@ Start with the matching operational runbook for the current intent. Keep reads m
 
 ## Router References
 - Non-operational routing and fallback remain in `docs/agent_router/00_AUTHORITY.md` and `docs/agent_router/00_FALLBACK.md`.
-- Shared standards and project references remain in `docs/agent_router/03_SHARED/00_entry.md` and `docs/agent_router/04_PROJECT/00_entry.md`.
+- Shared standards remain in `docs/agent_router/03_SHARED/00_entry.md`.
 - Router files marked `AUTO-GENERATED` must be edited through their canonical source and regenerated with `python scripts/docs/generate-router-files.py`.

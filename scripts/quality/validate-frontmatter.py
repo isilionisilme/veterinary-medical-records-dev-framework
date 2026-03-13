@@ -20,18 +20,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 # Canonical doc scope (same as markdownlint canonical scope)
 GLOB_PATTERNS = [
     "docs/README.md",
-    "docs/shared/**/*.md",
-    "docs/projects/veterinary-medical-records/01-product/**/*.md",
-    "docs/projects/veterinary-medical-records/02-tech/**/*.md",
-    "docs/projects/veterinary-medical-records/03-ops/**/*.md",
-    "docs/projects/veterinary-medical-records/04-delivery/**/*.md",
-    "docs/projects/veterinary-medical-records/onboarding/**/*.md",
 ]
 
 # Excluded paths (derived router docs, plan logs, and backlog work items)
 EXCLUDE_PATTERNS = [
-    "docs/projects/veterinary-medical-records/04-delivery/Backlog/",
-    "docs/projects/veterinary-medical-records/04-delivery/plans/",
     "docs/agent_router/",
 ]
 

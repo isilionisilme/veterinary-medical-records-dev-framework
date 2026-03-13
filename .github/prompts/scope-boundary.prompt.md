@@ -22,6 +22,6 @@ description: Execute commit or push during active plan execution.
 9. STEP C — Push both commits only if the user explicitly requested push in the current step. Before push, run `scripts/ci/test-L2.ps1 -BaseRef main`.
 10. STEP D — Create or update the PR only if push occurred and the user explicitly requested PR work. Before PR creation or update, run `scripts/ci/test-L3.ps1 -BaseRef main`.
 11. STEP E — If push occurred, check CI and wait/retry according to protocol; report failures instead of guessing.
-12. For manual user validation requests, first start the project in dev mode with hot reload using `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build`, then verify backend `http://localhost:8000/health` and frontend `http://localhost:5173` both return HTTP 200. If either fails, STOP and report the blocker.
+12. For manual user validation requests in this framework repo, run the smallest relevant governance checks first, typically `python -m pytest tests/doc_governance/ -x --tb=short -q` and `python scripts/docs/check_router_directionality.py --base-ref main`. If either fails, STOP and report the blocker.
 13. In any `🚧` hard-gate, present options using the Agent-user interaction rule and require an explicit user selection before proceeding.
 14. After commit or push handling, apply the next-step decision table and either auto-chain or STOP.
